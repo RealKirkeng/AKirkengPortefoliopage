@@ -24,11 +24,11 @@ export function HighlightsTimeline({
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 78%', 'end 72%'],
+    offset: ['start 80%', 'end 70%'],
   })
 
   const scaleY = useSpring(scrollYProgress, {
-    stiffness: 110,
+    stiffness: 95,
     damping: 26,
     restDelta: 0.001,
   })
@@ -52,52 +52,60 @@ export function HighlightsTimeline({
         {items.map((item, idx) => (
           <motion.div
             key={item.id}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.16 }}
             transition={{
-              duration: 0.45,
-              delay: idx * 0.03,
+              duration: 0.72,
+              delay: idx * 0.04,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="relative"
           >
             {/* Minimal timeline node dot */}
-            <span
+            <motion.span
               aria-hidden="true"
+              initial={prefersReducedMotion ? false : { scale: 0.5, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.04,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="absolute -left-[32px] top-10 flex h-2.5 w-2.5 items-center justify-center rounded-full border border-[#6ca8e6]/65 bg-[#0a0d12] sm:-left-[48px]"
             >
               <span className="h-1 w-1 rounded-full bg-[#6ca8e6]" />
-            </span>
+            </motion.span>
 
             <button
               type="button"
               id={`timeline-card-${item.id}`}
               onClick={() => onSelect(item)}
-              className="group -mx-4 flex w-[calc(100%+2rem)] cursor-pointer flex-col gap-3 rounded-md px-4 py-8 text-left transition-colors duration-200 hover:bg-white/[0.02] sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:py-9"
+              className="group -mx-4 flex w-[calc(100%+2rem)] cursor-pointer flex-col gap-3 rounded-md px-4 py-8 text-left transition-colors duration-300 hover:bg-white/[0.02] sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:py-9"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="font-mono-label text-xs text-[#6ca8e6]">
+                  <span className="font-mono-label text-xs font-light text-[#6ca8e6]">
                     {item.period[locale]}
                   </span>
                   <span className="text-xs text-[#5d6675]">·</span>
-                  <span className="text-xs text-[#8f98a6]">
+                  <span className="text-xs font-normal text-[#8f98a6]">
                     {item.organization[locale]}
                   </span>
                 </div>
 
-                <h3 className="text-display mt-2 text-xl font-semibold text-[#eef1f6] transition-colors group-hover:text-white sm:text-[22px]">
+                <h3 className="text-display mt-2 text-xl font-medium text-[#eef1f6] transition-colors group-hover:text-white sm:text-[22px]">
                   {item.title[locale]}
                 </h3>
 
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#9ca5b3]">
+                <p className="mt-2 max-w-xl text-sm font-normal leading-relaxed text-[#9ca5b3]">
                   {item.summary[locale]}
                 </p>
               </div>
 
               <div className="flex shrink-0 items-center gap-3 self-start pt-1 sm:self-center">
-                <span className="font-mono-label tabular-nums text-xs font-medium text-[#cfd6e2]">
+                <span className="font-mono-label tabular-nums text-xs font-light text-[#cfd6e2]">
                   {item.metric[locale]}
                 </span>
                 <ArrowRight className="h-4 w-4 text-[#5d6675] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#6ca8e6]" />

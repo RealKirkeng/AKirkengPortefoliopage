@@ -40,7 +40,7 @@ export function WheelNav({ locale }: WheelNavProps) {
         return
       }
 
-      const triggerY = window.innerHeight * 0.42
+      const triggerY = window.innerHeight * 0.45
       let current: NavSection['id'] = 'top'
 
       for (const section of sections) {
@@ -182,10 +182,10 @@ export function WheelNav({ locale }: WheelNavProps) {
                   }`}
                 />
 
-                {/* Section label appearing beside curve on hover or for active section */}
+                {/* Section label appearing beside curve on hover or for active section (Poppins Light) */}
                 <span
                   style={{ left: '28px' }}
-                  className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-xs font-medium tracking-wide transition-all duration-200 ${
+                  className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-xs font-light tracking-[0.02em] transition-all duration-200 ${
                     showLabel
                       ? 'translate-x-0 opacity-100'
                       : '-translate-x-1.5 opacity-0'
@@ -205,7 +205,7 @@ export function WheelNav({ locale }: WheelNavProps) {
         </div>
       </nav>
 
-      {/* Mobile: Quiet bottom-center dot rail (replaces top navbar completely) */}
+      {/* Mobile: Quiet bottom-center dot rail */}
       <nav
         id="mobile-wheel-nav"
         aria-label={locale === 'no' ? 'Seksjonsnavigasjon' : 'Section navigation'}
@@ -236,7 +236,7 @@ export function WheelNav({ locale }: WheelNavProps) {
           })}
         </div>
         <span className="h-3 w-px bg-white/10" aria-hidden="true" />
-        <span className="min-w-[54px] text-[11px] font-medium text-[#cfd6e2]">
+        <span className="min-w-[54px] text-[11px] font-light tracking-[0.02em] text-[#cfd6e2]">
           {activeSection.label[locale]}
         </span>
       </nav>
