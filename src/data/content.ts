@@ -80,8 +80,6 @@ export interface PortfolioContent {
     cvFilename: string
     linkedinUrl: string
     linkedinLabel: string
-    linkedinInvite: Record<Locale, string>
-    linkedinAction: Record<Locale, string>
     /** Set to null to hide GitHub */
     githubUrl: string | null
     githubLabel: string
@@ -575,14 +573,6 @@ export const portfolioContent: PortfolioContent = {
     cvFilename: 'CV_Kirkeng.pdf',
     linkedinUrl: 'https://www.linkedin.com/in/akirkeng',
     linkedinLabel: 'LinkedIn',
-    linkedinInvite: {
-      no: 'Koble til og se full bakgrunn',
-      en: 'Connect and view full profile',
-    },
-    linkedinAction: {
-      no: 'Besøk profil',
-      en: 'Visit profile',
-    },
     githubUrl: 'https://github.com/RealKirkeng',
     githubLabel: 'GitHub',
   },

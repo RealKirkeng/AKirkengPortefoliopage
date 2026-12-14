@@ -64,8 +64,8 @@ export function Hero({ locale }: HeroProps) {
       <div
         className={
           enableStickyScroll
-            ? 'sticky top-0 flex h-[100svh] w-full flex-col items-center justify-between overflow-hidden pt-12 pb-16 md:pt-14 md:pb-12'
-            : 'relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden pt-14 pb-20'
+            ? 'sticky top-0 flex h-[100svh] w-full flex-col items-center justify-between overflow-hidden pt-12 pb-24 md:pt-14 md:pb-12'
+            : 'relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden pt-14 pb-24'
         }
       >
         {/* Layer 0: Subtle contours + restrained deep navy backlight behind suit */}
