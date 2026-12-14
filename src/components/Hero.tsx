@@ -170,13 +170,6 @@ export function Hero({ locale }: HeroProps) {
                 decoding="async"
                 fetchPriority="high"
                 className="h-[clamp(330px,54svh,565px)] w-auto max-w-none select-none object-contain object-bottom md:h-[clamp(400px,64vh,585px)]"
-                style={{
-                  maskImage:
-                    'linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,0.45) 84%, transparent 100%)',
-                  WebkitMaskImage:
-                    'linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,0.45) 84%, transparent 100%)',
-                  filter: 'drop-shadow(0 20px 36px rgba(4, 8, 16, 0.75))',
-                }}
               />
             </motion.div>
           </motion.div>
