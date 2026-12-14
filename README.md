@@ -1,6 +1,6 @@
 # Andreas Skimmeland Kirkeng — Portefølje
 
-Personlig portefølje bygget som en rask, moderne one-pager rettet mot rekrutterere og arbeidsgivere.
+Minimalistisk one-page portefølje bygget for rekrutterere, publisert via GitHub Pages.
 
 - **Live nettside:** https://realkirkeng.github.io/AKirkengPortefoliopage/
 - **Engelsk versjon direkte:** https://realkirkeng.github.io/AKirkengPortefoliopage/?lang=en
@@ -8,41 +8,38 @@ Personlig portefølje bygget som en rask, moderne one-pager rettet mot rekrutter
 
 ---
 
+## Oppbygging
+
+- **Navigasjon:** Kurvet venstrestilt hjul-navigasjon ([WheelNav.tsx](src/components/WheelNav.tsx)) på desktop + kompakt bunnlinje på mobil, samt enkel `NO / EN`-språkveksler øverst til høyre.
+- **Hero:** Sentrert plakat-komposisjon med transparent PNG-portrett og smooth scroll-overgang ([Hero.tsx](src/components/Hero.tsx)).
+- **Utvalgte høydepunkter:** Åpen, luftig tidslinje med klikkbare milepæler og detalj-modal ([HighlightsTimeline.tsx](src/components/HighlightsTimeline.tsx), [HighlightModal.tsx](src/components/HighlightModal.tsx)).
+- **Om meg & Kontakt:** Asymmetrisk to-raders presentasjon av tekst, bilder og nøkkelfakta ([AboutSection.tsx](src/components/AboutSection.tsx)), etterfulgt av direkte kontaktvalg og CV-nedlasting ([ContactSection.tsx](src/components/ContactSection.tsx)).
+
+---
+
 ## Slik oppdaterer du innholdet
 
-### 1. Tekst, høydepunkter, CV-punkter og kontaktlenker
-All tekst (både norsk og engelsk) ligger samlet i én fil:
+### 1. Tekst, tidslinje, nøkkelfakta og lenker
+All tekst (norsk og engelsk) ligger samlet i én fil:
 - `src/data/content.ts`
 
-Der kan du redigere direkte på GitHub (trykk på blyant-ikonet på filen):
-- **Main mission og Hero-tekst:** under `hero`
-- **Utvalgte CV-høydepunkter:** listen `highlights`
-- **Om meg, nøkkelfakta, ferdigheter og interesser:** under `about`
-- **Kontaktinfo:** under `contact`
-  - Ønsker du å **skjule GitHub-lenken**, setter du bare `githubUrl: null` under `contact`.
+Der kan du redigere direkte på GitHub:
+- **Hero-tekst og main mission:** under `hero`
+- **Tidslinje-milepæler:** listen `highlights`
+- **Om meg og nøkkelfakta:** under `about`
+- **Kontaktinfo:** under `contact` (sett `githubUrl: null` dersom du vil skjule GitHub-lenken).
 
 ### 2. Bytte bilder eller CV-PDF
-Alle filer under `public/assets/` blir med rett i den publiserte nettsiden:
+Filer i `public/assets/` legges rett ut på den publiserte nettsiden:
 - `public/assets/portrait.png` — Hero-portrett (transparent PNG)
 - `public/assets/mowi-presentation.jpg` — bilde øverst til høyre i «Om meg»
 - `public/assets/volum-conference.jpg` — bilde nederst til venstre i «Om meg»
-- `public/assets/CV_Kirkeng.pdf` — CV-en som lastes ned når noen klikker «Last ned CV»
-
-Bare erstatt filen med samme filnavn (eller oppdater filnavnet i `src/data/content.ts`), så oppdateres nettsiden automatisk etter neste push.
-
-### 3. Velge én variant av Høydepunkter (Bento vs. Tidslinje)
-I `src/components/HighlightsSection.tsx` er begge variantene bygget inn:
-- **Variant A:** `HighlightsBento` (`src/components/HighlightsBento.tsx`)
-- **Variant B:** `HighlightsTimeline` (`src/components/HighlightsTimeline.tsx`)
-
-Når du har sett hvilken du liker best:
-1. Endre `useState<HighlightsViewMode>('both')` til `'bento'` eller `'timeline'` og fjern den andre komponenten (og bryteren) fra `src/components/HighlightsSection.tsx`.
-2. Slett eventuelt ubrukt komponentfil (`HighlightsBento.tsx` eller `HighlightsTimeline.tsx`).
+- `public/assets/CV_Kirkeng.pdf` — CV-PDF for nedlasting
 
 ---
 
 ## Koble til eget domene senere
-Prosjektet bruker relative filstier (`base: './'` i `vite.config.ts`), så ingen kodeendring trengs når du kjøper eget domene:
+Prosjektet bruker relative filstier (`base: './'` i `vite.config.ts`), så ingen kodeendring trengs:
 1. Gå til **Settings → Pages** i repoet på GitHub.
-2. Skriv inn domenet ditt under **Custom domain** og lagre.
-3. Pek DNS-postene hos domeneleverandøren din til GitHub Pages, og huk av for **Enforce HTTPS**.
+2. Legg inn domenet ditt under **Custom domain** og lagre.
+3. Pek DNS-postene hos domeneleverandøren din til GitHub Pages, og aktiver **Enforce HTTPS**.

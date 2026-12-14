@@ -1,26 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg-deep: #060d1b;
-  --bg-elevated: #0b162b;
-  --bg-surface: rgba(13, 25, 48, 0.68);
-  --bg-surface-hover: rgba(17, 32, 60, 0.84);
-  --accent-ice: #72bef8;
-  --accent-ice-soft: rgba(114, 190, 248, 0.16);
-  --accent-sand: #d2c2aa;
-  --accent-sand-soft: rgba(210, 194, 170, 0.14);
-  --text-primary: #f4f7fb;
-  --text-secondary: #98abc4;
-  --text-muted: #697f9c;
-  --hairline: rgba(224, 236, 255, 0.09);
-  --hairline-hover: rgba(224, 236, 255, 0.19);
+  --bg-navy: #081120;
+  --bg-charcoal: #0b0d11;
+  --surface-modal: #0e121a;
+  --accent-blue: #6ca8e6;
+  --ink-primary: #eef1f6;
+  --ink-secondary: #8f98a6;
+  --ink-muted: #5d6675;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-hover: rgba(255, 255, 255, 0.18);
 }
 
 @layer base {
   html {
-    background-color: var(--bg-deep);
-    color: var(--text-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #090c11;
+    color: var(--ink-primary);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     overflow-x: clip;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -28,77 +24,61 @@
   }
 
   body {
-    background-color: var(--bg-deep);
-    color: var(--text-primary);
+    background-color: #090c11;
+    color: var(--ink-primary);
     overflow-x: clip;
     margin: 0;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-family: 'Instrument Sans', 'IBM Plex Sans', sans-serif;
   }
 
   .font-mono-label {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-ice);
+    outline: 2px solid var(--accent-blue);
     outline-offset: 3px;
     border-radius: 6px;
   }
 }
 
+/* Smooth editorial gradient canvas mixing midnight navy and deep midnight charcoal/gray */
+.canvas-gradient {
+  background-color: #090c11;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 22% 8%, rgba(16, 36, 68, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 50% at 84% 72%, rgba(15, 32, 60, 0.32) 0%, transparent 64%),
+    linear-gradient(
+      180deg,
+      #07101f 0%,
+      #0a1426 18%,
+      #0b0d12 42%,
+      #0e1015 62%,
+      #091221 82%,
+      #0a0b0e 100%
+    );
+}
+
 .text-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  letter-spacing: -0.038em;
+  font-family: 'Instrument Sans', 'IBM Plex Sans', sans-serif;
+  letter-spacing: -0.032em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.surface-glass {
-  background: linear-gradient(
-    180deg,
-    rgba(16, 30, 58, 0.78) 0%,
-    rgba(10, 20, 40, 0.68) 100%
-  );
-  border: 1px solid var(--hairline);
-  box-shadow:
-    inset 0 1px 0 0 rgba(244, 247, 251, 0.07),
-    0 24px 48px -28px rgba(2, 6, 14, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.surface-glass-interactive {
-  transition:
-    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.surface-glass-interactive:hover {
-  border-color: var(--hairline-hover);
-  box-shadow:
-    inset 0 1px 0 0 rgba(244, 247, 251, 0.12),
-    0 30px 60px -30px rgba(2, 6, 16, 0.95);
-}
-
-.hairline-border {
-  border: 1px solid var(--hairline);
-}
-
-/* Ultra-subtle organic film-grain texture (non-grid, natural tactility) */
+/* Ultra-subtle organic film-grain texture */
 .film-grain {
   position: fixed;
   inset: 0;
   z-index: 45;
   pointer-events: none;
-  opacity: 0.032;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
 }

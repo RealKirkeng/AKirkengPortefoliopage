@@ -42,35 +42,31 @@ export function HighlightModal({ item, locale, onClose }: HighlightModalProps) {
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#030812]/80 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#05070b]/82 p-4 backdrop-blur-sm sm:p-6"
         >
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 10, scale: 0.99 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="surface-glass relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8"
+            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-white/12 bg-[#0e121a] p-6 shadow-2xl sm:p-9"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p
-                  className={`font-mono-label text-[11px] tracking-[0.18em] uppercase ${
-                    item.accent === 'sand' ? 'text-[#d2c2aa]' : 'text-[#72bef8]'
-                  }`}
-                >
-                  {item.category[locale]}
+                <p className="font-mono-label text-xs text-[#6ca8e6]">
+                  {item.period[locale]} · {item.location[locale]}
                 </p>
                 <h3
                   id={`modal-title-${item.id}`}
-                  className="text-display mt-2 text-2xl font-bold text-[#f4f7fb] sm:text-3xl"
+                  className="text-display mt-2 text-2xl font-semibold text-[#eef1f6] sm:text-3xl"
                 >
                   {item.title[locale]}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#98abc4]">
-                  {item.organization[locale]} · {item.location[locale]}
+                <p className="mt-1 text-sm text-[#8f98a6]">
+                  {item.organization[locale]}
                 </p>
               </div>
 
@@ -79,51 +75,39 @@ export function HighlightModal({ item, locale, onClose }: HighlightModalProps) {
                 id="modal-close-button"
                 onClick={onClose}
                 aria-label={highlightsSection.closeModal[locale]}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-[#dbe7f6] transition-colors hover:border-white/25 hover:bg-white/[0.1]"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-[#cfd6e2] transition-colors hover:border-white/25 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Key metric & period strip */}
-            <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 border-y border-white/10 py-4">
-              <div className="flex items-baseline gap-3">
-                <span
-                  className={`text-display tabular-nums text-3xl font-extrabold sm:text-4xl ${
-                    item.accent === 'sand' ? 'text-[#d2c2aa]' : 'text-[#72bef8]'
-                  }`}
-                >
-                  {item.metric[locale]}
-                </span>
-                <span className="text-sm text-[#98abc4]">
-                  {item.metricLabel[locale]}
-                </span>
-              </div>
-              <span className="font-mono-label text-xs text-[#98abc4]">
-                {item.period[locale]}
+            {/* Key metric row */}
+            <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 border-y border-white/[0.08] py-4">
+              <span className="text-display tabular-nums text-2xl font-semibold text-[#eef1f6]">
+                {item.metric[locale]}
+              </span>
+              <span className="text-xs text-[#8f98a6]">
+                {item.metricLabel[locale]}
               </span>
             </div>
 
-            <p className="mt-5 text-[15px] leading-relaxed text-[#e3ecf7]">
+            <p className="mt-5 text-[15px] leading-relaxed text-[#cfd6e2]">
               {item.summary[locale]}
             </p>
 
-            {/* Key details */}
             <div className="mt-6">
-              <h4 className="font-mono-label text-[11px] tracking-[0.16em] text-[#7c92ae] uppercase">
+              <h4 className="text-xs font-medium tracking-wide text-[#8f98a6]">
                 {highlightsSection.modalKeyTakeaways[locale]}
               </h4>
               <ul className="mt-3 space-y-2.5">
                 {item.details[locale].map((detail, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-[#c3d2e6]"
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[#b9c2cf]"
                   >
                     <span
                       aria-hidden="true"
-                      className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                        item.accent === 'sand' ? 'bg-[#d2c2aa]' : 'bg-[#72bef8]'
-                      }`}
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#6ca8e6]"
                     />
                     <span>{detail}</span>
                   </li>
@@ -131,12 +115,11 @@ export function HighlightModal({ item, locale, onClose }: HighlightModalProps) {
               </ul>
             </div>
 
-            {/* Clean tags */}
-            <div className="mt-7 flex flex-wrap gap-2">
+            <div className="mt-7 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/[0.07] pt-4">
               {item.tags[locale].map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono-label text-[11px] text-[#b4c4d9]"
+                  className="font-mono-label text-[11px] text-[#7c8798]"
                 >
                   {tag}
                 </span>

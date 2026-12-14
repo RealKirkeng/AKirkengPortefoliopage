@@ -5,7 +5,7 @@ import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HighlightsSection } from './components/HighlightsSection'
-import { Navbar } from './components/Navbar'
+import { WheelNav } from './components/WheelNav'
 import { portfolioContent, type Locale } from './data/content'
 
 const STORAGE_KEY = 'akirkeng-portfolio-locale'
@@ -64,11 +64,49 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#060d1b] text-[#f4f7fb]">
-        {/* Ultra-subtle fixed grain texture across canvas */}
+      <div className="canvas-gradient relative min-h-screen text-[#eef1f6]">
+        {/* Ultra-subtle fixed grain texture */}
         <div aria-hidden="true" className="film-grain" />
 
-        <Navbar locale={locale} onToggleLocale={handleToggleLocale} />
+        {/* Minimal floating language toggle (no top navbar) */}
+        <div
+          role="group"
+          aria-label={locale === 'no' ? 'Velg språk' : 'Select language'}
+          className="fixed right-5 top-5 z-40 flex items-center gap-2 font-mono-label text-xs sm:right-8 sm:top-7"
+        >
+          <button
+            type="button"
+            id="lang-toggle-no"
+            onClick={() => handleToggleLocale('no')}
+            aria-pressed={locale === 'no'}
+            className={`cursor-pointer uppercase transition-colors ${
+              locale === 'no'
+                ? 'text-[#eef1f6]'
+                : 'text-[#657082] hover:text-[#9ca5b3]'
+            }`}
+          >
+            NO
+          </button>
+          <span aria-hidden="true" className="text-[#454f5f]">
+            /
+          </span>
+          <button
+            type="button"
+            id="lang-toggle-en"
+            onClick={() => handleToggleLocale('en')}
+            aria-pressed={locale === 'en'}
+            className={`cursor-pointer uppercase transition-colors ${
+              locale === 'en'
+                ? 'text-[#eef1f6]'
+                : 'text-[#657082] hover:text-[#9ca5b3]'
+            }`}
+          >
+            EN
+          </button>
+        </div>
+
+        {/* Left-side curved wheel navigation */}
+        <WheelNav locale={locale} />
 
         <main>
           <Hero locale={locale} />
