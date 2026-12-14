@@ -119,7 +119,7 @@ export function App() {
           <ContactSection locale={locale} />
         </main>
 
-        <Footer locale={locale} />
+        <Footer />
       </div>
     </MotionConfig>
   )

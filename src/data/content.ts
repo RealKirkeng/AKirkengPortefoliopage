@@ -48,7 +48,6 @@ export interface PortfolioContent {
   highlightsSection: {
     heading: Record<Locale, string>
     hint: Record<Locale, string>
-    closeModal: Record<Locale, string>
     modalKeyTakeaways: Record<Locale, string>
   }
   highlights: HighlightItem[]
@@ -81,26 +80,26 @@ export interface PortfolioContent {
     cvFilename: string
     linkedinUrl: string
     linkedinLabel: string
+    linkedinInvite: Record<Locale, string>
+    linkedinAction: Record<Locale, string>
     /** Set to null to hide GitHub */
     githubUrl: string | null
     githubLabel: string
   }
   footer: {
     name: string
-    coordinates: string
-    location: string
   }
 }
 
 export const portfolioContent: PortfolioContent = {
   meta: {
     title: {
-      no: 'Andreas Kirkeng — Portefølje',
-      en: 'Andreas Kirkeng — Portfolio',
+      no: 'Andreas Kirkeng | Portefølje',
+      en: 'Andreas Kirkeng | Portfolio',
     },
     description: {
-      no: 'Portefølje for Andreas Skimmeland Kirkeng — siviløkonomstudent (International Business) ved UiA og leder i UiA Case Club.',
-      en: 'Portfolio of Andreas Skimmeland Kirkeng — MSc Business Administration (International Business) student at UiA and Head of UiA Case Club.',
+      no: 'Portefølje for Andreas Skimmeland Kirkeng, siviløkonomstudent (International Business) ved UiA og leder i UiA Case Club.',
+      en: 'Portfolio of Andreas Skimmeland Kirkeng, MSc Business Administration (International Business) student at UiA and Head of UiA Case Club.',
     },
   },
   sections: [
@@ -117,8 +116,8 @@ export const portfolioContent: PortfolioContent = {
       en: 'Kristiansand · UiA School of Business',
     },
     mission: {
-      no: 'Siviløkonomstudent og leder i UiA Case Club — mellom strategi, finans og AI.',
-      en: 'MSc Business student and Head of UiA Case Club — between strategy, finance, and AI.',
+      no: 'Siviløkonomstudent og leder i UiA Case Club. Fokus på strategi, finans og AI.',
+      en: 'MSc Business student and Head of UiA Case Club. Focused on strategy, finance, and AI.',
     },
     primaryCta: {
       no: 'Last ned CV',
@@ -139,12 +138,8 @@ export const portfolioContent: PortfolioContent = {
       en: 'Selected highlights',
     },
     hint: {
-      no: 'Klikk på en milepæl for detaljer.',
-      en: 'Select any milestone for details.',
-    },
-    closeModal: {
-      no: 'Lukk',
-      en: 'Close',
+      no: 'Klikk på en milepæl for å utvide detaljer.',
+      en: 'Click any milestone to expand details.',
     },
     modalKeyTakeaways: {
       no: 'Rolle & resultater',
@@ -159,16 +154,16 @@ export const portfolioContent: PortfolioContent = {
         en: 'Leadership',
       },
       title: {
-        no: 'Leder — UiA Case Club',
-        en: 'Leader — UiA Case Club',
+        no: 'Leder, UiA Case Club',
+        en: 'Leader, UiA Case Club',
       },
       organization: {
         no: 'Handelshøyskolen UiA',
         en: 'UiA School of Business',
       },
       period: {
-        no: '2026 — Nå',
-        en: '2026 — Present',
+        no: '2026 - Nå',
+        en: '2026 - Present',
       },
       location: {
         no: 'Kristiansand',
@@ -188,12 +183,12 @@ export const portfolioContent: PortfolioContent = {
       },
       details: {
         no: [
-          'Overordnet ansvar for styreledelse, rekruttering, budsjett, finansiering og strategi — medlemsvekst til over 200 medlemmer.',
+          'Overordnet ansvar for styreledelse, rekruttering, budsjett, finansiering og strategi, med medlemsvekst til over 200 medlemmer.',
           'Koordinering og kommunikasjon med næringslivspartnere som EY, Nordea og Pareto Securities rundt casekvelder og casetreninger.',
           'Deltatt og representert klubben i YourExtreme 2025, Pareto Securities 2026, Nordic Case Challenge 2026 og Salmon City 2026.',
         ],
         en: [
-          'Executive responsibility for board leadership, recruitment, budgeting, financing, and strategy — growing membership past 200 students.',
+          'Executive responsibility for board leadership, recruitment, budgeting, financing, and strategy, growing membership past 200 students.',
           'Corporate coordination and partner events with firms including EY, Nordea, and Pareto Securities.',
           'Competed across national and international arenas: YourExtreme 2025, Pareto Securities 2026, Nordic Case Challenge 2026, and Salmon City 2026.',
         ],
@@ -269,8 +264,8 @@ export const portfolioContent: PortfolioContent = {
         en: 'EdChallenge · Project Presentation · Entrepreneurship Lab',
       },
       period: {
-        no: '2024 — 2025',
-        en: '2024 — 2025',
+        no: '2024 - 2025',
+        en: '2024 - 2025',
       },
       location: {
         no: 'Kristiansand',
@@ -291,13 +286,13 @@ export const portfolioContent: PortfolioContent = {
       details: {
         no: [
           '1. plass i Hackathon EdChallenge 2025 (oktober 2025).',
-          '1. plass — Certificate of Achievement for Outstanding Performance in Project Presentation 2024 (november 2024).',
-          '2. plass — Best Presentation Award, Entrepreneurship Lab Course (november 2025), samt EdTec Hackathon 2024.',
+          '1. plass: Certificate of Achievement for Outstanding Performance in Project Presentation 2024 (november 2024).',
+          '2. plass: Best Presentation Award, Entrepreneurship Lab Course (november 2025), samt EdTec Hackathon 2024.',
         ],
         en: [
           '1st Place in Hackathon EdChallenge 2025 (October 2025).',
-          '1st Place — Certificate of Achievement for Outstanding Performance in Project Presentation 2024 (November 2024).',
-          '2nd Place — Best Presentation Award, Entrepreneurship Lab Course (November 2025), plus EdTec Hackathon 2024.',
+          '1st Place: Certificate of Achievement for Outstanding Performance in Project Presentation 2024 (November 2024).',
+          '2nd Place: Best Presentation Award, Entrepreneurship Lab Course (November 2025), plus EdTec Hackathon 2024.',
         ],
       },
       tags: {
@@ -320,8 +315,8 @@ export const portfolioContent: PortfolioContent = {
         en: 'YourExtreme · BondCamp Gdansk · CASSINI',
       },
       period: {
-        no: '2025 — 2026',
-        en: '2025 — 2026',
+        no: '2025 - 2026',
+        en: '2025 - 2026',
       },
       location: {
         no: 'Norge & Polen',
@@ -341,14 +336,14 @@ export const portfolioContent: PortfolioContent = {
       },
       details: {
         no: [
-          'YourExtreme 2025 (Topp 3, november 2025) — tverrfaglig case- og innovasjonskonkurranse.',
-          'SU-CCES! BondCamp – Civil Crowdfunding i Gdansk (april 2026) med fokus på finansielle mekanismer for samfunnsprosjekter.',
-          'CASSINI Hackathon Norway 2026 — «Solutions within Space for Water» (april 2026).',
+          'YourExtreme 2025 (Topp 3, november 2025): tverrfaglig case- og innovasjonskonkurranse.',
+          'SU-CCES! BondCamp: Civil Crowdfunding i Gdansk (april 2026) med fokus på finansielle mekanismer for samfunnsprosjekter.',
+          'CASSINI Hackathon Norway 2026: «Solutions within Space for Water» (april 2026).',
         ],
         en: [
-          'YourExtreme 2025 (Top 3, November 2025) — high-intensity interdisciplinary business challenge.',
-          'SU-CCES! BondCamp – Civil Crowdfunding in Gdansk (April 2026) exploring civic financing structures.',
-          'CASSINI Hackathon Norway 2026 — “Solutions within Space for Water” (April 2026).',
+          'YourExtreme 2025 (Top 3, November 2025): high-intensity interdisciplinary business challenge.',
+          'SU-CCES! BondCamp: Civil Crowdfunding in Gdansk (April 2026) exploring civic financing structures.',
+          'CASSINI Hackathon Norway 2026: "Solutions within Space for Water" (April 2026).',
         ],
       },
       tags: {
@@ -371,8 +366,8 @@ export const portfolioContent: PortfolioContent = {
         en: 'UiA School of Business',
       },
       period: {
-        no: '2023 — 2028',
-        en: '2023 — 2028',
+        no: '2023 - 2028',
+        en: '2023 - 2028',
       },
       location: {
         no: 'Kristiansand',
@@ -392,15 +387,15 @@ export const portfolioContent: PortfolioContent = {
       },
       details: {
         no: [
-          'Master i Økonomi og administrasjon (Siviløkonom), spesialisering International Business (aug 2026 – jun 2028, forventet fullført).',
-          'Studenttillitsvalgt i Studieråd – International Business ved UiA (høst 2026 – nå).',
-          'Bachelor i Økonomi og administrasjon (2023–2026) med bacheloroppgaven «Valuation of Jenssen Mobility AS» (Karakter B).',
+          'Master i Økonomi og administrasjon (Siviløkonom), spesialisering International Business (aug 2026 - jun 2028, forventet fullført).',
+          'Studenttillitsvalgt i Studieråd for International Business ved UiA (høst 2026 - nå).',
+          'Bachelor i Økonomi og administrasjon (2023 - 2026) med bacheloroppgaven «Valuation of Jenssen Mobility AS» (Karakter B).',
           'Ekstra AI-fag: IKT-115 Introduksjon til kunstig intelligens-teknologi og IS-117 Human-Centered Artificial Intelligence.',
         ],
         en: [
-          'MSc in Economics and Business Administration (Siviløkonom), International Business specialization (2026–2028 expected).',
-          'Student Representative on the International Business Study Board at UiA (Autumn 2026 – Present).',
-          'BSc in Economics and Business Administration (2023–2026) with Bachelor thesis “Valuation of Jenssen Mobility AS” (Grade B).',
+          'MSc in Economics and Business Administration (Siviløkonom), International Business specialization (2026 - 2028 expected).',
+          'Student Representative on the International Business Study Board at UiA (Autumn 2026 - Present).',
+          'BSc in Economics and Business Administration (2023 - 2026) with Bachelor thesis "Valuation of Jenssen Mobility AS" (Grade B).',
           'Additional AI coursework: IKT-115 Artificial Intelligence Technology and IS-117 Human-Centered Artificial Intelligence.',
         ],
       },
@@ -424,8 +419,8 @@ export const portfolioContent: PortfolioContent = {
         en: 'Student Politics · Travel Retail · Hå Municipality',
       },
       period: {
-        no: '2022 — Nå',
-        en: '2022 — Present',
+        no: '2022 - Nå',
+        en: '2022 - Present',
       },
       location: {
         no: 'Agder & Rogaland',
@@ -445,16 +440,16 @@ export const portfolioContent: PortfolioContent = {
       },
       details: {
         no: [
-          'Styremedlem i Høyres Studenter Agder (2024–2026).',
-          '2. Nestleder og Økonomiansvarlig i Jæren Unge Høyre samt fylkesstyremedlem i Rogaland Unge Høyre (2022–2023).',
-          'Støttekontakt i Hå Kommune (feb 2022 – nå).',
-          'Sesongmedarbeider ved Travel Retail Norway (TaxFree, Stavanger Lufthavn, 2025–2026), samt roller hos Pizzabakeren og Coop Mega.',
+          'Styremedlem i Høyres Studenter Agder (2024 - 2026).',
+          '2. Nestleder og Økonomiansvarlig i Jæren Unge Høyre samt fylkesstyremedlem i Rogaland Unge Høyre (2022 - 2023).',
+          'Støttekontakt i Hå Kommune (feb 2022 - nå).',
+          'Sesongmedarbeider ved Travel Retail Norway (TaxFree, Stavanger Lufthavn, 2025 - 2026), samt roller hos Pizzabakeren og Coop Mega.',
         ],
         en: [
-          'Board Member at Høyres Studenter Agder (2024–2026).',
-          '2nd Deputy Chair & Treasurer at Jæren Unge Høyre and County Board Member in Rogaland Unge Høyre (2022–2023).',
-          'Support Worker (Støttekontakt) for Hå Municipality (Feb 2022 – Present).',
-          'Seasonal Associate at Travel Retail Norway (TaxFree, Stavanger Airport, 2025–2026), plus prior retail and hospitality work.',
+          'Board Member at Høyres Studenter Agder (2024 - 2026).',
+          '2nd Deputy Chair & Treasurer at Jæren Unge Høyre and County Board Member in Rogaland Unge Høyre (2022 - 2023).',
+          'Support Worker (Støttekontakt) for Hå Municipality (Feb 2022 - Present).',
+          'Seasonal Associate at Travel Retail Norway (TaxFree, Stavanger Airport, 2025 - 2026), plus prior retail and hospitality work.',
         ],
       },
       tags: {
@@ -475,11 +470,11 @@ export const portfolioContent: PortfolioContent = {
     bioParagraphs: {
       no: [
         'Oppvokst på Nærbø på Jæren, nå masterstudent i økonomi og administrasjon (International Business) ved Handelshøyskolen UiA i Kristiansand.',
-        'Jeg trives best i krysningspunktet mellom strategisk finans, tydelig formidling og anvendt AI — og bruker fritiden på politikk, historie, digital design og grand strategy.',
+        'Jeg trives best i krysningspunktet mellom strategisk finans, tydelig formidling og anvendt AI, og bruker fritiden på politikk, historie, digital design og grand strategy.',
       ],
       en: [
         'Raised in Nærbø (Jæren), now pursuing an MSc in Economics and Business Administration (International Business) at the University of Agder in Kristiansand.',
-        'I do my best work where strategic finance, clear communication, and applied AI meet — alongside interests in politics, history, digital design, and grand strategy.',
+        'I do my best work where strategic finance, clear communication, and applied AI meet, alongside interests in politics, history, digital design, and grand strategy.',
       ],
     },
     photos: {
@@ -517,8 +512,8 @@ export const portfolioContent: PortfolioContent = {
       {
         label: { no: 'Studier', en: 'Studies' },
         value: {
-          no: 'Siviløkonom — International Business, UiA (2023–2028)',
-          en: 'MSc International Business (Siviløkonom), UiA (2023–2028)',
+          no: 'Siviløkonom (International Business), UiA (2023-2028)',
+          en: 'MSc International Business (Siviløkonom), UiA (2023-2028)',
         },
       },
       {
@@ -580,12 +575,18 @@ export const portfolioContent: PortfolioContent = {
     cvFilename: 'CV_Kirkeng.pdf',
     linkedinUrl: 'https://www.linkedin.com/in/akirkeng',
     linkedinLabel: 'LinkedIn',
+    linkedinInvite: {
+      no: 'Koble til og se full bakgrunn',
+      en: 'Connect and view full profile',
+    },
+    linkedinAction: {
+      no: 'Besøk profil',
+      en: 'Visit profile',
+    },
     githubUrl: 'https://github.com/RealKirkeng',
     githubLabel: 'GitHub',
   },
   footer: {
     name: 'Andreas Skimmeland Kirkeng',
-    coordinates: '58°08′N 07°59′E',
-    location: 'Kristiansand',
   },
 }

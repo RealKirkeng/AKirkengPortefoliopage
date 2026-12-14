@@ -102,76 +102,63 @@ export function ContactSection({ locale }: ContactSectionProps) {
             </button>
           </div>
 
-          {/* Dedicated LinkedIn & GitHub cards */}
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <motion.a
-              id="contact-linkedin"
-              href={contact.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="group flex items-center justify-between rounded-xl border border-white/[0.09] bg-[#0d1119]/85 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-[#111723]"
-            >
-              <div className="flex items-center gap-4">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#6ca8e6]">
-                  <LinkedinGlyph className="h-4 w-4" />
-                </span>
-                <div>
-                  <div className="text-base font-medium text-[#eef1f6]">
-                    {contact.linkedinLabel}
-                  </div>
-                  <div className="text-xs font-light text-[#8f98a6]">
-                    linkedin.com/in/akirkeng
-                  </div>
+          {/* Large, welcoming full-width LinkedIn card */}
+          <motion.a
+            id="contact-linkedin"
+            href={contact.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="group mt-12 flex flex-col gap-5 rounded-2xl border border-[#6ca8e6]/28 bg-gradient-to-r from-[#0f1b30]/95 via-[#0e1626]/95 to-[#0c121e]/95 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#6ca8e6]/60 hover:shadow-[0_22px_50px_-22px_rgba(108,168,230,0.34)] sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          >
+            <div className="flex items-center gap-4 sm:gap-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#6ca8e6]/25 bg-[#6ca8e6]/12 text-[#6ca8e6] transition-transform duration-300 group-hover:scale-105">
+                <LinkedinGlyph className="h-5 w-5" />
+              </span>
+              <div>
+                <div className="text-lg font-medium text-[#eef1f6] sm:text-xl">
+                  {contact.linkedinLabel}
+                </div>
+                <div className="mt-0.5 text-sm font-normal text-[#9aa4b3]">
+                  {contact.linkedinInvite[locale]} · linkedin.com/in/akirkeng
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-[#657082] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#6ca8e6]" />
-            </motion.a>
+            </div>
 
-            {contact.githubUrl && (
-              <motion.a
-                id="contact-github"
-                href={contact.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex items-center justify-between rounded-xl border border-white/[0.09] bg-[#0d1119]/85 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-[#111723]"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#cfd6e2]">
-                    <GithubGlyph className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <div className="text-base font-medium text-[#eef1f6]">
-                      {contact.githubLabel}
-                    </div>
-                    <div className="text-xs font-light text-[#8f98a6]">
-                      github.com/RealKirkeng
-                    </div>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-[#657082] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#6ca8e6]" />
-              </motion.a>
-            )}
-          </div>
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#6ca8e6]/30 bg-[#6ca8e6]/10 px-4 py-2 text-xs font-light tracking-[0.02em] text-[#eef1f6] transition-colors duration-300 group-hover:border-[#6ca8e6]/60 group-hover:bg-[#6ca8e6]/20">
+              <span>{contact.linkedinAction[locale]}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#6ca8e6] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </motion.a>
 
-          {/* Small centered rounded CV button underneath cards (not inside a card) */}
-          <div className="mt-9 flex justify-center">
+          {/* Rounded pill bubbles underneath for CV download & GitHub */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <a
               id="contact-download-cv"
               href={cvHref}
               download={contact.cvFilename}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#eef1f6] px-5 py-2 text-xs font-light tracking-[0.02em] text-[#090d14] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#eef1f6] px-5 py-2.5 text-xs font-light tracking-[0.02em] text-[#090d14] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
             >
               <Download className="h-3.5 w-3.5" />
               <span>{contact.downloadCv[locale]}</span>
             </a>
+
+            {contact.githubUrl && (
+              <a
+                id="contact-github"
+                href={contact.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-5 py-2.5 text-xs font-light tracking-[0.02em] text-[#eef1f6] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/28 hover:bg-white/[0.08]"
+              >
+                <GithubGlyph className="h-3.5 w-3.5 text-[#cfd6e2]" />
+                <span>{contact.githubLabel}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#6ca8e6] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            )}
           </div>
         </motion.div>
       </div>

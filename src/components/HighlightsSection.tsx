@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import {
   motion,
   useReducedMotion,
@@ -6,8 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { portfolioContent, type HighlightItem, type Locale } from '../data/content'
-import { HighlightModal } from './HighlightModal'
+import { portfolioContent, type Locale } from '../data/content'
 import { HighlightsTimeline } from './HighlightsTimeline'
 
 interface HighlightsSectionProps {
@@ -18,7 +17,6 @@ export function HighlightsSection({ locale }: HighlightsSectionProps) {
   const { highlightsSection, highlights } = portfolioContent
   const prefersReducedMotion = useReducedMotion()
   const headerRef = useRef<HTMLDivElement | null>(null)
-  const [selectedItem, setSelectedItem] = useState<HighlightItem | null>(null)
 
   const { scrollYProgress } = useScroll({
     target: headerRef,
@@ -57,18 +55,8 @@ export function HighlightsSection({ locale }: HighlightsSectionProps) {
           </motion.div>
         </div>
 
-        <HighlightsTimeline
-          items={highlights}
-          locale={locale}
-          onSelect={setSelectedItem}
-        />
+        <HighlightsTimeline items={highlights} locale={locale} />
       </div>
-
-      <HighlightModal
-        item={selectedItem}
-        locale={locale}
-        onClose={() => setSelectedItem(null)}
-      />
     </section>
   )
 }
