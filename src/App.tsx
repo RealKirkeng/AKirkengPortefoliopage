@@ -1,0 +1,86 @@
+import { useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import { AboutSection } from './components/AboutSection'
+import { ContactSection } from './components/ContactSection'
+import { Footer } from './components/Footer'
+import { Hero } from './components/Hero'
+import { HighlightsSection } from './components/HighlightsSection'
+import { Navbar } from './components/Navbar'
+import { portfolioContent, type Locale } from './data/content'
+
+const STORAGE_KEY = 'akirkeng-portfolio-locale'
+
+function resolveInitialLocale(): Locale {
+  if (typeof window === 'undefined') return 'no'
+  const params = new URLSearchParams(window.location.search)
+  const queryLang = params.get('lang')?.toLowerCase()
+  if (queryLang === 'en' || queryLang === 'no') {
+    return queryLang
+  }
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (saved === 'en' || saved === 'no') {
+      return saved
+    }
+  } catch {
+    // Ignore storage restriction errors
+  }
+  return 'no'
+}
+
+export function App() {
+  const [locale, setLocale] = useState<Locale>(resolveInitialLocale)
+
+  useEffect(() => {
+    document.documentElement.lang = locale === 'no' ? 'nb' : 'en'
+    document.title = portfolioContent.meta.title[locale]
+
+    const descMeta = document.querySelector('meta[name="description"]')
+    if (descMeta) {
+      descMeta.setAttribute('content', portfolioContent.meta.description[locale])
+    }
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, locale)
+    } catch {
+      // Ignore storage restriction errors
+    }
+  }, [locale])
+
+  const handleToggleLocale = (next: Locale) => {
+    setLocale(next)
+    try {
+      const url = new URL(window.location.href)
+      if (next === 'en') {
+        url.searchParams.set('lang', 'en')
+      } else {
+        url.searchParams.delete('lang')
+      }
+      window.history.replaceState({}, '', url.toString())
+    } catch {
+      // Ignore history API issues
+    }
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#060d1b] text-[#f4f7fb]">
+        {/* Ultra-subtle fixed grain texture across canvas */}
+        <div aria-hidden="true" className="film-grain" />
+
+        <Navbar locale={locale} onToggleLocale={handleToggleLocale} />
+
+        <main>
+          <Hero locale={locale} />
+          <HighlightsSection locale={locale} />
+          <AboutSection locale={locale} />
+          <ContactSection locale={locale} />
+        </main>
+
+        <Footer locale={locale} />
+      </div>
+    </MotionConfig>
+  )
+}
+
+export default App
