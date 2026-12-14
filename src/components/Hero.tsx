@@ -1,6 +1,8 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   motion,
+  useMotionTemplate,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -21,32 +23,100 @@ export function Hero({ locale }: HeroProps) {
 
   const enableStickyScroll = !prefersReducedMotion
 
-  // Travel exactly across the pinned sticky scroll distance (0 -> 1 before sticky unpins)
+  // Long multi-stage sticky scroll sequence (0 -> 1 before unpinning into Tidslinje)
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end end'],
   })
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
+    stiffness: 85,
     damping: 24,
     mass: 0.35,
     restDelta: 0.001,
   })
 
-  const backdropScale = useTransform(smoothProgress, [0, 1], [1, 1.07])
-  const backdropOpacity = useTransform(smoothProgress, [0, 0.95], [1, 0])
+  // Mouse-reactive normalized coordinates ([-1, 1]) & spotlight percentages ([0, 100])
+  const normX = useMotionValue(0)
+  const normY = useMotionValue(0)
+  const spotX = useMotionValue(50)
+  const spotY = useMotionValue(45)
 
-  const displayY = useTransform(smoothProgress, [0, 0.56], [0, -110])
-  const displayScale = useTransform(smoothProgress, [0, 0.56], [1, 1.09])
-  const displayOpacity = useTransform(smoothProgress, [0, 0.44], [1, 0])
+  const smoothNormX = useSpring(normX, { stiffness: 75, damping: 22, mass: 0.4 })
+  const smoothNormY = useSpring(normY, { stiffness: 75, damping: 22, mass: 0.4 })
+  const smoothSpotX = useSpring(spotX, { stiffness: 85, damping: 24, mass: 0.45 })
+  const smoothSpotY = useSpring(spotY, { stiffness: 85, damping: 24, mass: 0.45 })
 
-  const portraitY = useTransform(smoothProgress, [0, 1], [0, -28])
-  const portraitScale = useTransform(smoothProgress, [0, 1], [1, 1.05])
-  const portraitOpacity = useTransform(smoothProgress, [0.46, 0.96], [1, 0])
+  useEffect(() => {
+    if (prefersReducedMotion) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
 
-  const foregroundY = useTransform(smoothProgress, [0, 0.42], [0, -48])
-  const foregroundOpacity = useTransform(smoothProgress, [0, 0.34], [1, 0])
+    const onPointerMove = (event: PointerEvent) => {
+      const vw = Math.max(1, window.innerWidth)
+      const vh = Math.max(1, window.innerHeight)
+      const nx = (event.clientX / vw) * 2 - 1
+      const ny = (event.clientY / vh) * 2 - 1
+      normX.set(Math.max(-1, Math.min(1, nx)))
+      normY.set(Math.max(-1, Math.min(1, ny)))
+      spotX.set((event.clientX / vw) * 100)
+      spotY.set((event.clientY / vh) * 100)
+    }
+
+    const onLeave = () => {
+      normX.set(0)
+      normY.set(0)
+      spotX.set(50)
+      spotY.set(45)
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    document.addEventListener('mouseleave', onLeave)
+
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove)
+      document.removeEventListener('mouseleave', onLeave)
+    }
+  }, [normX, normY, prefersReducedMotion, spotX, spotY])
+
+  const spotlightGradient = useMotionTemplate`radial-gradient(640px circle at ${smoothSpotX}% ${smoothSpotY}%, rgba(108, 168, 230, 0.24) 0%, rgba(36, 84, 148, 0.11) 36%, transparent 72%)`
+  const topoMouseX = useTransform(smoothNormX, [-1, 1], [-28, 28])
+  const topoMouseY = useTransform(smoothNormY, [-1, 1], [-20, 20])
+  const titleMouseX = useTransform(smoothNormX, [-1, 1], [12, -12])
+  const titleMouseY = useTransform(smoothNormY, [-1, 1], [8, -8])
+  const portraitMouseX = useTransform(smoothNormX, [-1, 1], [-6, 6])
+  const portraitMouseY = useTransform(smoothNormY, [-1, 1], [-4, 4])
+
+  // Act 1 (0 -> 0.38): Context/CTAs depart, ANDREAS/KIRKENG splits & curtain-wipes out, portrait advances
+  const foregroundY = useTransform(smoothProgress, [0, 0.24], [0, -44])
+  const foregroundOpacity = useTransform(smoothProgress, [0, 0.22], [1, 0])
+
+  const firstNameX = useTransform(smoothProgress, [0.04, 0.36], ['0vw', '-11vw'])
+  const lastNameX = useTransform(smoothProgress, [0.04, 0.36], ['0vw', '11vw'])
+  const displayScale = useTransform(smoothProgress, [0.04, 0.38], [1, 1.12])
+  const displayOpacity = useTransform(smoothProgress, [0.12, 0.38], [1, 0])
+  const displayClipBottom = useTransform(smoothProgress, [0.10, 0.38], [0, 100])
+  const displayClip = useMotionTemplate`inset(0% 0% ${displayClipBottom}% 0%)`
+
+  const portraitScale = useTransform(smoothProgress, [0, 0.42, 0.66], [1, 1.13, 0.96])
+  const portraitY = useTransform(smoothProgress, [0, 0.42, 0.66], [0, -24, 18])
+  const portraitOpacity = useTransform(smoothProgress, [0.40, 0.64], [1, 0])
+
+  // Act 2 (0.36 -> 0.92): Portrait recedes & masked manifesto reveals cleanly
+  const actTwoY = useTransform(smoothProgress, [0.36, 0.54, 0.72, 0.92], [36, 0, 0, -34])
+  const actTwoOpacity = useTransform(smoothProgress, [0.36, 0.52, 0.72, 0.90], [0, 1, 1, 0])
+  const actTwoClipTop = useTransform(smoothProgress, [0.36, 0.54], [100, 0])
+  const actTwoClipBottom = useTransform(smoothProgress, [0.74, 0.92], [0, 100])
+  const actTwoClip = useMotionTemplate`inset(${actTwoClipTop}% 0% ${actTwoClipBottom}% 0%)`
+  const actTwoSubOpacity = useTransform(smoothProgress, [0.42, 0.56, 0.72, 0.88], [0, 1, 1, 0])
+
+  // Act 3 (0.58 -> 0.98): Rounded aperture wipe closing smoothly into Tidslinje
+  const stageInsetX = useTransform(smoothProgress, [0.58, 0.96], [0, 5])
+  const stageInsetTop = useTransform(smoothProgress, [0.58, 0.96], [0, 5])
+  const stageInsetBottom = useTransform(smoothProgress, [0.58, 0.96], [0, 10])
+  const stageRadius = useTransform(smoothProgress, [0.58, 0.96], [0, 28])
+  const stageClip = useMotionTemplate`inset(${stageInsetTop}% ${stageInsetX}% ${stageInsetBottom}% ${stageInsetX}% round ${stageRadius}px)`
+  const backdropOpacity = useTransform(smoothProgress, [0.68, 0.98], [1, 0])
+  const backdropScale = useTransform(smoothProgress, [0, 1], [1, 1.08])
 
   const portraitSrc = assetUrl('portrait.png')
   const cvHref = assetUrl(contact.cvFilename)
@@ -57,7 +127,7 @@ export function Hero({ locale }: HeroProps) {
       ref={heroRef}
       className={
         enableStickyScroll
-          ? 'relative h-[155vh] md:h-[182vh]'
+          ? 'relative h-[245vh] md:h-[295vh]'
           : 'relative min-h-[100svh]'
       }
     >
@@ -68,24 +138,39 @@ export function Hero({ locale }: HeroProps) {
             : 'relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden pt-14 pb-24'
         }
       >
-        {/* Layer 0: Subtle contours + restrained deep navy backlight behind suit */}
+        {/* Layer 0: Mouse-reactive parallax backdrop + cursor spotlight + Act 3 aperture mask */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
           style={
             enableStickyScroll
-              ? { scale: backdropScale, opacity: backdropOpacity }
+              ? {
+                  scale: backdropScale,
+                  opacity: backdropOpacity,
+                  clipPath: stageClip,
+                }
               : { scale: 1, opacity: 1 }
           }
         >
-          <TopographicBackdrop />
+          <TopographicBackdrop
+            mouseX={prefersReducedMotion ? undefined : topoMouseX}
+            mouseY={prefersReducedMotion ? undefined : topoMouseY}
+          />
+          {/* Ambient navy center backlight behind portrait */}
           <div
-            className="absolute left-1/2 top-[52%] h-[440px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:w-[440px]"
+            className="absolute left-1/2 top-[52%] h-[460px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:w-[480px]"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(108, 168, 230, 0.17) 0%, rgba(26, 56, 98, 0.10) 48%, transparent 76%)',
+                'radial-gradient(ellipse at center, rgba(108, 168, 230, 0.18) 0%, rgba(26, 56, 98, 0.11) 48%, transparent 76%)',
             }}
           />
+          {/* Direct cursor-tracking spotlight inside the Hero stage */}
+          {!prefersReducedMotion && (
+            <motion.div
+              className="absolute inset-0"
+              style={{ background: spotlightGradient }}
+            />
+          )}
         </motion.div>
 
         {/* Quiet top context line (Poppins Light) */}
@@ -107,18 +192,20 @@ export function Hero({ locale }: HeroProps) {
           </motion.p>
         </motion.div>
 
-        {/* Center-stage depth stack: Display typography behind solid PNG portrait */}
+        {/* Center-stage depth stack: Act 1 Display Split + Portrait + Act 2 Masked Manifesto */}
         <div className="pointer-events-none relative flex w-full flex-1 items-end justify-center">
-          {/* Layer 1: Architectural display typography behind portrait (Poppins Medium) */}
+          {/* Layer 1: Architectural display typography behind portrait with split & curtain mask */}
           <motion.div
             style={
               enableStickyScroll
                 ? {
-                    y: displayY,
+                    x: titleMouseX,
+                    y: titleMouseY,
                     scale: displayScale,
                     opacity: displayOpacity,
+                    clipPath: displayClip,
                   }
-                : { y: 0, scale: 1, opacity: 1 }
+                : { x: 0, y: 0, scale: 1, opacity: 1 }
             }
             className="absolute inset-x-0 top-[14%] z-10 flex flex-col items-center justify-center px-3 text-center select-none sm:top-[15%] md:top-[16%]"
           >
@@ -134,45 +221,93 @@ export function Hero({ locale }: HeroProps) {
                   fontSize: 'clamp(3.2rem, 11vw, 9.8rem)',
                 }}
               >
-                <span>{hero.firstName}</span>
-                <span className="text-[#c8d4e3]/74">{hero.lastName}</span>
+                <motion.span
+                  style={enableStickyScroll ? { x: firstNameX } : undefined}
+                >
+                  {hero.firstName}
+                </motion.span>
+                <motion.span
+                  style={enableStickyScroll ? { x: lastNameX } : undefined}
+                  className="text-[#c8d4e3]/74"
+                >
+                  {hero.lastName}
+                </motion.span>
               </h1>
             </motion.div>
           </motion.div>
 
-          {/* Layer 2: Centered transparent PNG portrait with smooth bottom alpha mask (zero hard edge) */}
+          {/* Layer 2: Centered transparent PNG portrait (zero CSS filter/mask-image for Safari) */}
           <motion.div
             style={
               enableStickyScroll
                 ? {
-                    y: portraitY,
-                    scale: portraitScale,
-                    opacity: portraitOpacity,
+                    x: portraitMouseX,
+                    y: portraitMouseY,
                   }
-                : { y: 0, scale: 1, opacity: 1 }
+                : { x: 0, y: 0 }
             }
             className="relative z-20 flex items-end justify-center"
           >
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{
-                opacity: { duration: 0.38, ease: 'easeOut' },
-                y: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-              }}
+              style={
+                enableStickyScroll
+                  ? {
+                      y: portraitY,
+                      scale: portraitScale,
+                      opacity: portraitOpacity,
+                    }
+                  : { y: 0, scale: 1, opacity: 1 }
+              }
             >
-              <img
-                src={portraitSrc}
-                alt={hero.portraitAlt[locale]}
-                width={249}
-                height={590}
-                decoding="async"
-                fetchPriority="high"
-                className="h-[clamp(330px,54svh,565px)] w-auto max-w-none select-none object-contain object-bottom md:h-[clamp(400px,64vh,585px)]"
-              />
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  opacity: { duration: 0.38, ease: 'easeOut' },
+                  y: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+                }}
+              >
+                <img
+                  src={portraitSrc}
+                  alt={hero.portraitAlt[locale]}
+                  width={249}
+                  height={590}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="h-[clamp(330px,54svh,565px)] w-auto max-w-none select-none object-contain object-bottom md:h-[clamp(400px,64vh,585px)]"
+                />
+              </motion.div>
             </motion.div>
           </motion.div>
+
+          {/* Act 2 Stage: Masked scrollytelling manifesto emerging smoothly as portrait recedes */}
+          {enableStickyScroll && (
+            <div className="pointer-events-none absolute inset-0 z-25 flex flex-col items-center justify-center px-6 text-center">
+              <motion.div
+                style={{
+                  y: actTwoY,
+                  opacity: actTwoOpacity,
+                  clipPath: actTwoClip,
+                }}
+                className="max-w-3xl"
+              >
+                <p
+                  className="text-display font-medium text-[#eef1f6] leading-[1.12]"
+                  style={{ fontSize: 'clamp(1.85rem, 4.6vw, 3.6rem)' }}
+                >
+                  {hero.actTwoTitle[locale]}
+                </p>
+              </motion.div>
+
+              <motion.p
+                style={{ opacity: actTwoSubOpacity }}
+                className="mt-4 max-w-xl text-xs font-light tracking-[0.04em] text-[#8f98a6] sm:text-sm"
+              >
+                {hero.actTwoMeta[locale]}
+              </motion.p>
+            </div>
+          )}
         </div>
 
         {/* Layer 3: Foreground 1-line mission (Regular) & crisp CTAs (Light) */}

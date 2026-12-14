@@ -63,7 +63,7 @@ export function MouseBacklight() {
           y: smoothY,
           opacity: smoothOpacity,
           background:
-            'radial-gradient(circle, rgba(108, 168, 230, 0.11) 0%, rgba(34, 76, 134, 0.05) 38%, rgba(11, 13, 18, 0) 72%)',
+            'radial-gradient(circle, rgba(108, 168, 230, 0.15) 0%, rgba(38, 86, 152, 0.075) 38%, rgba(11, 13, 18, 0) 72%)',
         }}
         className="-ml-[320px] -mt-[320px] h-[640px] w-[640px] rounded-full will-change-transform"
       />
