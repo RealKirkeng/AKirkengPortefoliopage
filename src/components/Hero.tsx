@@ -86,36 +86,28 @@ export function Hero({ locale }: HeroProps) {
   const portraitMouseX = useTransform(smoothNormX, [-1, 1], [-6, 6])
   const portraitMouseY = useTransform(smoothNormY, [-1, 1], [-4, 4])
 
-  // Act 1 (0 -> 0.38): Context/CTAs depart, ANDREAS/KIRKENG splits & curtain-wipes out, portrait advances
-  const foregroundY = useTransform(smoothProgress, [0, 0.24], [0, -44])
-  const foregroundOpacity = useTransform(smoothProgress, [0, 0.22], [1, 0])
+  // Act 1 (0 -> 0.44): Context/CTAs depart, ANDREAS/KIRKENG splits & curtain-wipes out, portrait pushes forward
+  const foregroundY = useTransform(smoothProgress, [0, 0.28], [0, -44])
+  const foregroundOpacity = useTransform(smoothProgress, [0, 0.26], [1, 0])
 
-  const firstNameX = useTransform(smoothProgress, [0.04, 0.36], ['0vw', '-11vw'])
-  const lastNameX = useTransform(smoothProgress, [0.04, 0.36], ['0vw', '11vw'])
-  const displayScale = useTransform(smoothProgress, [0.04, 0.38], [1, 1.12])
-  const displayOpacity = useTransform(smoothProgress, [0.12, 0.38], [1, 0])
-  const displayClipBottom = useTransform(smoothProgress, [0.10, 0.38], [0, 100])
+  const firstNameX = useTransform(smoothProgress, [0.04, 0.44], ['0vw', '-11vw'])
+  const lastNameX = useTransform(smoothProgress, [0.04, 0.44], ['0vw', '11vw'])
+  const displayScale = useTransform(smoothProgress, [0.04, 0.44], [1, 1.12])
+  const displayOpacity = useTransform(smoothProgress, [0.14, 0.44], [1, 0])
+  const displayClipBottom = useTransform(smoothProgress, [0.12, 0.44], [0, 100])
   const displayClip = useMotionTemplate`inset(0% 0% ${displayClipBottom}% 0%)`
 
-  const portraitScale = useTransform(smoothProgress, [0, 0.42, 0.66], [1, 1.13, 0.96])
-  const portraitY = useTransform(smoothProgress, [0, 0.42, 0.66], [0, -24, 18])
-  const portraitOpacity = useTransform(smoothProgress, [0.40, 0.64], [1, 0])
+  const portraitScale = useTransform(smoothProgress, [0, 0.45, 0.92], [1, 1.12, 1.04])
+  const portraitY = useTransform(smoothProgress, [0, 0.45, 0.92], [0, -24, 16])
+  const portraitOpacity = useTransform(smoothProgress, [0.46, 0.90], [1, 0])
 
-  // Act 2 (0.36 -> 0.92): Portrait recedes & masked manifesto reveals cleanly
-  const actTwoY = useTransform(smoothProgress, [0.36, 0.54, 0.72, 0.92], [36, 0, 0, -34])
-  const actTwoOpacity = useTransform(smoothProgress, [0.36, 0.52, 0.72, 0.90], [0, 1, 1, 0])
-  const actTwoClipTop = useTransform(smoothProgress, [0.36, 0.54], [100, 0])
-  const actTwoClipBottom = useTransform(smoothProgress, [0.74, 0.92], [0, 100])
-  const actTwoClip = useMotionTemplate`inset(${actTwoClipTop}% 0% ${actTwoClipBottom}% 0%)`
-  const actTwoSubOpacity = useTransform(smoothProgress, [0.42, 0.56, 0.72, 0.88], [0, 1, 1, 0])
-
-  // Act 3 (0.58 -> 0.98): Rounded aperture wipe closing smoothly into Tidslinje
-  const stageInsetX = useTransform(smoothProgress, [0.58, 0.96], [0, 5])
-  const stageInsetTop = useTransform(smoothProgress, [0.58, 0.96], [0, 5])
-  const stageInsetBottom = useTransform(smoothProgress, [0.58, 0.96], [0, 10])
-  const stageRadius = useTransform(smoothProgress, [0.58, 0.96], [0, 28])
+  // Stage transition (0.52 -> 0.96): Rounded aperture wipe fading cleanly into Tidslinje
+  const stageInsetX = useTransform(smoothProgress, [0.52, 0.96], [0, 5])
+  const stageInsetTop = useTransform(smoothProgress, [0.52, 0.96], [0, 5])
+  const stageInsetBottom = useTransform(smoothProgress, [0.52, 0.96], [0, 10])
+  const stageRadius = useTransform(smoothProgress, [0.52, 0.96], [0, 28])
   const stageClip = useMotionTemplate`inset(${stageInsetTop}% ${stageInsetX}% ${stageInsetBottom}% ${stageInsetX}% round ${stageRadius}px)`
-  const backdropOpacity = useTransform(smoothProgress, [0.68, 0.98], [1, 0])
+  const backdropOpacity = useTransform(smoothProgress, [0.62, 0.98], [1, 0])
   const backdropScale = useTransform(smoothProgress, [0, 1], [1, 1.08])
 
   const portraitSrc = assetUrl('portrait.png')
@@ -127,7 +119,7 @@ export function Hero({ locale }: HeroProps) {
       ref={heroRef}
       className={
         enableStickyScroll
-          ? 'relative h-[245vh] md:h-[295vh]'
+          ? 'relative h-[185vh] md:h-[215vh]'
           : 'relative min-h-[100svh]'
       }
     >
@@ -281,33 +273,6 @@ export function Hero({ locale }: HeroProps) {
             </motion.div>
           </motion.div>
 
-          {/* Act 2 Stage: Masked scrollytelling manifesto emerging smoothly as portrait recedes */}
-          {enableStickyScroll && (
-            <div className="pointer-events-none absolute inset-0 z-25 flex flex-col items-center justify-center px-6 text-center">
-              <motion.div
-                style={{
-                  y: actTwoY,
-                  opacity: actTwoOpacity,
-                  clipPath: actTwoClip,
-                }}
-                className="max-w-3xl"
-              >
-                <p
-                  className="text-display font-medium text-[#eef1f6] leading-[1.12]"
-                  style={{ fontSize: 'clamp(1.85rem, 4.6vw, 3.6rem)' }}
-                >
-                  {hero.actTwoTitle[locale]}
-                </p>
-              </motion.div>
-
-              <motion.p
-                style={{ opacity: actTwoSubOpacity }}
-                className="mt-4 max-w-xl text-xs font-light tracking-[0.04em] text-[#8f98a6] sm:text-sm"
-              >
-                {hero.actTwoMeta[locale]}
-              </motion.p>
-            </div>
-          )}
         </div>
 
         {/* Layer 3: Foreground 1-line mission (Regular) & crisp CTAs (Light) */}

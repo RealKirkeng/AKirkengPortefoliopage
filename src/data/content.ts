@@ -43,8 +43,6 @@ export interface PortfolioContent {
     mission: Record<Locale, string>
     primaryCta: Record<Locale, string>
     secondaryCta: Record<Locale, string>
-    actTwoTitle: Record<Locale, string>
-    actTwoMeta: Record<Locale, string>
     portraitAlt: Record<Locale, string>
   }
   highlightsSection: {
@@ -126,14 +124,6 @@ export const portfolioContent: PortfolioContent = {
     secondaryCta: {
       no: 'Tidslinje',
       en: 'Timeline',
-    },
-    actTwoTitle: {
-      no: 'Fra analyse til beslutning.',
-      en: 'From analysis to impact.',
-    },
-    actTwoMeta: {
-      no: 'UiA Case Club (200+) · Division Winner i Reykjavik · MSc International Business',
-      en: 'UiA Case Club (200+) · Division Winner in Reykjavik · MSc International Business',
     },
     portraitAlt: {
       no: 'Portrett av Andreas Skimmeland Kirkeng i mørkeblå dress fra Nordic Case Challenge i Reykjavik',
